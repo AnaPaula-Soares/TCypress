@@ -1,0 +1,73 @@
+
+# language: pt
+Funcionalidade: Cadastro de Usuário
+  Como um novo usuário do sistema
+  Quero preencher o formulário de cadastro
+  Para criar minha conta com sucesso
+
+  Contexto:
+    Dado que o usuário acesse a página de cadastro "/cadastro"
+
+  # ---------------- FLUXO POSITIVO ----------------
+  Cenário: Cadastro realizado com sucesso
+    Quando o usuário preencher todos os campos obrigatórios com dados válidos
+      | campo                 | valor                    |
+      | Nome Completo         | Paula QA Teste           |
+      | E-mail                | paula.qa@teste.com       |
+      | Senha                 | QAteste@123              |
+      | Confirmação de Senha  | QAteste@123              |
+      | Data de Nascimento    | 10/10/1990               |
+      | País                  | Brasil                   |
+      | Estado / UF           | RJ                       |
+    E marcar o checkbox "Aceite dos Termos de Uso"
+    E clicar no botão "Cadastrar"
+    Então o sistema deve exibir a mensagem "Cadastro realizado com sucesso!"
+    E a API deve retornar o status 201 no endpoint "/api/users"
+
+  # ---------------- REGRAS DE VALIDAÇÃO ----------------
+  Cenário: Bloquear envio com nome menor que 3 caracteres
+    Quando o usuário digitar "Jo" no campo "Nome Completo"
+    E preencher os demais campos obrigatórios corretamente
+    E clicar em "Cadastrar"
+    Então o sistema deve exibir a mensagem de erro "Nome deve ter no mínimo 3 caracteres"
+
+  Cenário: Bloquear envio com e-mail inválido
+    Quando o usuário preencher "paula@teste" no campo "E-mail"
+    E preencher os demais campos obrigatórios corretamente
+    E clicar em "Cadastrar"
+    Então o sistema deve exibir a mensagem de erro "Formato de e-mail inválido"
+
+  Cenário: Bloquear envio com senhas diferentes
+    Quando o usuário preencher o campo "Senha" com "QAteste@123"
+    E o campo "Confirmação de Senha" com "QAteste@124"
+    E clicar em "Cadastrar"
+    Então o sistema deve exibir a mensagem "As senhas não coincidem"
+
+  Cenário: Bloquear envio se Termos de Uso não for aceito
+    Quando o usuário preencher todos os campos obrigatórios
+    E não marcar o checkbox "Aceite dos Termos de Uso"
+    E clicar em "Cadastrar"
+    Então o botão "Cadastrar" deve permanecer desabilitado
+
+  # ---------------- UPLOAD E ARQUIVOS ----------------
+  Cenário: Validar envio com imagem válida
+    Quando o usuário selecionar um arquivo "foto_perfil.png" com tamanho menor que 2MB
+    Então o preview da imagem deve ser exibido na tela
+
+  Cenário: Rejeitar upload de imagem acima de 2MB
+    Quando o usuário tentar enviar um arquivo "foto_grande.jpg" com tamanho maior que 2MB
+    Então o sistema deve exibir a mensagem "Tamanho máximo permitido: 2MB"
+
+  # ---------------- CAMPOS DINÂMICOS ----------------
+  Cenário: Exibir campo Estado apenas se o país for Brasil
+    Quando o usuário selecionar o país "Brasil"
+    Então o campo "Estado / UF" deve ser exibido
+    Quando o usuário selecionar o país "Estados Unidos"
+    Então o campo "Estado / UF" não deve ser exibido
+
+  # ---------------- TESTE DE LIMPEZA ----------------
+  Cenário: Validar botão de limpeza do formulário
+    Quando o usuário preencher todos os campos do formulário
+    E clicar em "Limpar"
+    Então todos os campos devem ser resetados para o estado inicial
+
