@@ -32,7 +32,7 @@ class cadformclass {
         cy.get('#fotoPerfil').selectFile('cypress/fixtures/tela.png')
         cy.wait(5000)
         cy.get('#btnCadastrar').click({ force: true })
-        cy.wait(5000)
+        cy.wait(7000)
 
         cy.get('#mensagemSucesso').should('have.text', 'Cadastro realizado com sucesso!')
         cy.screenshot('formulario-cadastrado-com-sucesso')
