@@ -122,11 +122,9 @@ Sinta-se à vontade para fazer *fork* deste projeto, sugerir melhorias ou adicio
 
 **Ana Paula Soares**
 
-*   [Link para o seu GitHub](https://github.com/AnaPaula-Soares)
-*   [Link para o seu LinkedIn (Sugestão: Adicionar link do LinkedIn aqui)]
+GitHub https://github.com/AnaPaula-Soares
+LinkedIn (https://www.linkedin.com/in/anapaulacostasoares/
 
 ---
 *Este README foi gerado para fins de portfólio, destacando as melhores práticas de automação de testes.*
 
-
-ao vivo
